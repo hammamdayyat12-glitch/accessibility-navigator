@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مرشد الوصول | Accessibility Navigator</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+
+        <div class="brand">
+          <div class="brand-icon">♿</div>
+          <div>
+            <div class="brand-name" id="txt-title">Accessibility Navigator</div>
+            <div class="brand-sub" id="txt-sub">Jordan</div>
+          </div>
+          <button class="lang-toggle" id="langBtn" onclick="toggleLang()">عربي</button>
+        </div>
+
+        <div class="search-wrap">
+          <input type="text" id="searchInput" placeholder="Search places..." oninput="applyFilters()" />
+        </div>
+
+        <div class="section-label" id="txt-cities">City</div>
+        <div class="chip-group" id="cityChips">
+          <button class="chip active" data-city="all" onclick="selectCity(this)">All</button>
+          <button class="chip" data-city="Amman" onclick="selectCity(this)">Amman</button>
+          <button class="chip" data-city="Irbid" onclick="selectCity(this)">Irbid</button>
+          <button class="chip" data-city="Zarqa" onclick="selectCity(this)">Zarqa</button>
+          <button class="chip" data-city="Aqaba" onclick="selectCity(this)">Aqaba</button>
+          <button class="chip" data-city="Petra" onclick="selectCity(this)">Petra</button>
+          <button class="chip" data-city="Madaba" onclick="selectCity(this)">Madaba</button>
+          <button class="chip" data-city="Jerash" onclick="selectCity(this)">Jerash</button>
+          <button class="chip" data-city="Karak" onclick="selectCity(this)">Karak</button>
+          <button class="chip" data-city="Dead Sea" onclick="selectCity(this)">Dead Sea</button>
+        </div>
+
+        <div class="section-label" id="txt-categories">Category</div>
+        <div class="chip-group" id="categoryChips">
+          <button class="chip active" data-cat="all" onclick="selectCat(this)">All</button>
+          <button class="chip" data-cat="hospital" onclick="selectCat(this)">🏥 Hospital</button>
+          <button class="chip" data-cat="restaurant" onclick="selectCat(this)">🍽 Restaurant</button>
+          <button class="chip" data-cat="mosque" onclick="selectCat(this)">🕌 Mosque</button>
+          <button class="chip" data-cat="park" onclick="selectCat(this)">🌿 Park</button>
+          <button class="chip" data-cat="university" onclick="selectCat(this)">🎓 University</button>
+          <button class="chip" data-cat="hotel" onclick="selectCat(this)">🏨 Hotel</button>
+        </div>
+
+        <div class="section-label" id="txt-features">Accessibility Features</div>
+        <div class="feature-list" id="featureFilters">
+          <label class="feat-check"><input type="checkbox" value="ramp" onchange="applyFilters()" /> <span id="txt-ramp">♿ Ramp</span></label>
+          <label class="feat-check"><input type="checkbox" value="elevator" onchange="applyFilters()" /> <span id="txt-elevator">🛗 Elevator</span></label>
+          <label class="feat-check"><input type="checkbox" value="accessible_toilet" onchange="applyFilters()" /> <span id="txt-toilet">🚻 Accessible Toilet</span></label>
+          <label class="feat-check"><input type="checkbox" value="parking" onchange="applyFilters()" /> <span id="txt-parking">🅿️ Accessible Parking</span></label>
+          <label class="feat-check"><input type="checkbox" value="braille" onchange="applyFilters()" /> <span id="txt-braille">⠿ Braille Signs</span></label>
+        </div>
+
+        <button class="near-me-btn" onclick="findNearMe()" id="txt-nearme">📍 Near Me</button>
+
+        <div class="results-label" id="resultsLabel">Showing all places</div>
+
+        <div class="place-list" id="placeList"></div>
+
+      </div>
+    </aside>
+
+    <!-- MAP -->
+    <main class="map-wrap">
+      <div id="map"></div>
+      <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">☰</button>
+    </main>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
